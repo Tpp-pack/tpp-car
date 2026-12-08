@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://tpp-dev2559.github.io/tpp-car",
+  "homepage": "https://tpp-pack.github.io/tpp-car",
   "scripts": {
     "dev": "vite --port 5175",
     "build": "tsc -b && vite build",

@@ -3,8 +3,8 @@
 ระบบจองและบริหารจัดการรถยนต์ส่วนกลางแบบเรียลไทม์ สำหรับ **บริษัท ไทยบรรจุภัณฑ์และการพิมพ์ จำกัด (มหาชน)**
 พัฒนาด้วย **React 19 + Vite + TypeScript + Tailwind CSS v4 + Supabase Realtime**
 
-- **GitHub Repository:** `https://github.com/Tpp-dev2559/tpp-car`
-- **Production URL:** `https://tpp-dev2559.github.io/tpp-car/`
+- **GitHub Repository:** `https://github.com/Tpp-pack/tpp-car`
+- **Production URL:** `https://tpp-pack.github.io/tpp-car/`
 - **Local Dev URL:** `http://localhost:5175/tpp-car/` (ล็อกพอร์ต `5175` ไม่ให้ชนกับ `tpp-messenger` และ `tpp-meet`)
 
 ---
@@ -78,7 +78,7 @@ npm run build
    - `VITE_ADMIN_PIN` (เช่น `1234`)
    - `VITE_TELEGRAM_BOT_TOKEN` *(ถ้าไม่ได้เก็บในตาราง `app_settings`)*
    - `VITE_TELEGRAM_CHAT_ID` *(ถ้าไม่ได้เก็บในตาราง `app_settings`)*
-3. เมื่อ `git push origin main` ระบบจะ Build และ Deploy ขึ้น `https://tpp-dev2559.github.io/tpp-car/` อัตโนมัติตามไฟล์ `.github/workflows/deploy.yml`
+3. เมื่อ `git push origin main` ระบบจะ Build และ Deploy ขึ้น `https://tpp-pack.github.io/tpp-car/` อัตโนมัติตามไฟล์ `.github/workflows/deploy.yml`
 
 ### วิธีที่ 2: Deploy ด้วยคำสั่ง `gh-pages` จากเครื่อง Local
 ```bash
