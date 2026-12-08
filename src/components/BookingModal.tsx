@@ -17,6 +17,7 @@ import {
   toLocalTimeString,
 } from '../lib/dateUtils';
 import { sendCarTelegramNotification } from '../lib/telegram';
+import { TimeInput24, isValidTime24 } from './TimeInput24';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -135,6 +136,11 @@ export function BookingModal({
 
     if (!startDate || !startTime || !endDate || !endTime) {
       setErrorMessage('กรุณาระบุวันและเวลาเริ่มต้น-สิ้นสุดให้ครบถ้วน');
+      return;
+    }
+
+    if (!isValidTime24(startTime) || !isValidTime24(endTime)) {
+      setErrorMessage('กรุณาระบุเวลาเป็นรูปแบบ 24 ชั่วโมงให้ถูกต้อง (เช่น 08:30 หรือ 17:00)');
       return;
     }
 
@@ -356,10 +362,13 @@ export function BookingModal({
           {/* 2. Start & End Date/Time */}
           <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-slate-700">
-                วัน-เวลาออกเดินทาง <span className="text-red-500">*</span>
+              <label className="mb-1.5 flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>
+                  วัน-เวลาออกเดินทาง <span className="text-red-500">*</span>
+                </span>
+                <span className="text-[10px] font-normal text-slate-500">24 ชม. (เช่น 08:30)</span>
               </label>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-5 items-start gap-2">
                 <input
                   type="date"
                   required
@@ -367,21 +376,24 @@ export function BookingModal({
                   onChange={(e) => handleStartDateChange(e.target.value)}
                   className="col-span-3 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
                 />
-                <input
-                  type="time"
+                <TimeInput24
                   required
                   value={startTime}
-                  onChange={(e) => setStartTime(e.target.value)}
-                  className="col-span-2 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
+                  onChange={setStartTime}
+                  ariaLabel="เวลาออกเดินทาง (24 ชั่วโมง)"
+                  className="col-span-2"
                 />
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-slate-700">
-                วัน-เวลากลับ (รองรับค้างคืน) <span className="text-red-500">*</span>
+              <label className="mb-1.5 flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>
+                  วัน-เวลากลับ (รองรับค้างคืน) <span className="text-red-500">*</span>
+                </span>
+                <span className="text-[10px] font-normal text-slate-500">24 ชม. (เช่น 17:00)</span>
               </label>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-5 items-start gap-2">
                 <input
                   type="date"
                   required
@@ -390,12 +402,12 @@ export function BookingModal({
                   onChange={(e) => setEndDate(e.target.value)}
                   className="col-span-3 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
                 />
-                <input
-                  type="time"
+                <TimeInput24
                   required
                   value={endTime}
-                  onChange={(e) => setEndTime(e.target.value)}
-                  className="col-span-2 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
+                  onChange={setEndTime}
+                  ariaLabel="เวลากลับ (24 ชั่วโมง)"
+                  className="col-span-2"
                 />
               </div>
             </div>
