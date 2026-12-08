@@ -4,7 +4,6 @@
 พัฒนาด้วย **React 19 + Vite + TypeScript + Tailwind CSS v4 + Supabase Realtime**
 
 - **GitHub Repository:** `https://github.com/Tpp-pack/tpp-car`
-- **Production URL:** `https://tpp-pack.github.io/tpp-car/`
 - **Local Dev URL:** `http://localhost:5175/tpp-car/` (ล็อกพอร์ต `5175` ไม่ให้ชนกับ `tpp-messenger` และ `tpp-meet`)
 
 ---
