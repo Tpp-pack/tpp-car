@@ -106,58 +106,72 @@ export function MonthlyCalendar({
   };
 
   return (
-    <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
       {/* Monthly Calendar Grid (Left 7/12 on desktop) */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5 lg:col-span-7 xl:col-span-8">
+      <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:p-4 lg:col-span-7 xl:col-span-8">
         {/* Month Navigation Header */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
-              <CalendarIcon className="h-5 w-5" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-slate-900 sm:text-lg">
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
+                <CalendarIcon className="h-4 w-4" />
+              </div>
+              <h2 className="text-base font-bold text-slate-900">
                 {formatMonthYearBE(currentMonth.getFullYear(), currentMonth.getMonth())}
               </h2>
-              <p className="text-xs text-slate-500">คลิกเลือกวันที่เพื่อดูคิวการใช้รถ</p>
             </div>
+
+            {/* Inline Vehicle Color Legend */}
+            {vehicles.length > 0 && (
+              <div className="hidden flex-wrap items-center gap-2.5 rounded-lg bg-slate-50 px-2.5 py-1 text-[11px] text-slate-600 xl:flex">
+                {vehicles.map((v) => (
+                  <div key={v.id} className="inline-flex items-center gap-1.5">
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: v.color_code || '#2563eb' }}
+                    />
+                    <span className="font-medium text-slate-800">{v.name}</span>
+                    <span className="text-slate-500">({v.plate_number})</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">เดือนก่อนหน้า</span>
             </button>
             <button
               type="button"
               onClick={handleToday}
-              className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
+              className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
             >
               วันนี้
             </button>
             <button
               type="button"
               onClick={handleNextMonth}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
             >
               <span className="hidden sm:inline">เดือนถัดไป</span>
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
 
-        {/* Vehicle Color Legend */}
+        {/* Vehicle Color Legend (smaller screens) */}
         {vehicles.length > 0 && (
-          <div className="mb-3 flex flex-wrap items-center gap-3 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-600">
-            <span className="font-semibold text-slate-700">สีประจำรถ:</span>
+          <div className="mb-2 flex flex-wrap items-center gap-2.5 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-600 xl:hidden">
             {vehicles.map((v) => (
-              <div key={v.id} className="inline-flex items-center gap-1.5">
+              <div key={v.id} className="inline-flex items-center gap-1">
                 <span
-                  className="h-2.5 w-2.5 rounded-full"
+                  className="h-2 w-2 rounded-full"
                   style={{ backgroundColor: v.color_code || '#2563eb' }}
                 />
                 <span className="font-medium text-slate-800">{v.name}</span>
@@ -168,7 +182,7 @@ export function MonthlyCalendar({
         )}
 
         {/* Weekday Headers */}
-        <div className="grid grid-cols-7 border-b border-slate-200 pb-2 text-center text-xs font-semibold text-slate-500">
+        <div className="grid grid-cols-7 border-b border-slate-200 pb-1.5 text-center text-xs font-semibold text-slate-500">
           {THAI_WEEKDAYS_SHORT.map((day, idx) => (
             <div
               key={day}
@@ -180,7 +194,7 @@ export function MonthlyCalendar({
         </div>
 
         {/* Calendar Cells */}
-        <div className="mt-1 grid grid-cols-7 gap-1 sm:gap-1.5">
+        <div className="mt-1 grid grid-cols-7 gap-1">
           {calendarDays.map(({ date, isCurrentMonth }) => {
             const isToday = isSameLocalDay(date, today);
             const isSelected = isSameLocalDay(date, selectedDate);
@@ -193,7 +207,7 @@ export function MonthlyCalendar({
                 key={date.toISOString()}
                 type="button"
                 onClick={() => onSelectDate(date)}
-                className={`group flex min-h-[78px] flex-col items-stretch rounded-xl border p-1.5 text-left transition sm:min-h-[98px] sm:p-2 ${
+                className={`group flex min-h-[62px] flex-col items-stretch rounded-lg border p-1 text-left transition sm:min-h-[68px] sm:p-1.5 ${
                   isSelected
                     ? 'border-blue-600 bg-blue-50/50 ring-2 ring-blue-600/20'
                     : isCurrentMonth
@@ -203,7 +217,7 @@ export function MonthlyCalendar({
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold ${
+                    className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-semibold ${
                       isToday
                         ? 'bg-blue-700 text-white'
                         : isSelected
@@ -223,7 +237,7 @@ export function MonthlyCalendar({
                 </div>
 
                 {/* Booking Bars */}
-                <div className="mt-1 flex flex-col gap-1 overflow-hidden">
+                <div className="mt-0.5 flex flex-col gap-0.5 overflow-hidden">
                   {dayBookings.slice(0, 3).map((booking) => {
                     const vehicle = vehicleMap.get(booking.vehicle_id);
                     const color = vehicle?.color_code || '#2563eb';
@@ -242,7 +256,7 @@ export function MonthlyCalendar({
                     return (
                       <div
                         key={booking.id}
-                        className={`truncate rounded-md px-1.5 py-0.5 text-[10px] font-medium text-white shadow-2xs sm:text-[11px] ${
+                        className={`truncate rounded px-1 py-px text-[10px] leading-tight font-medium text-white ${
                           isCompleted ? 'opacity-70' : ''
                         }`}
                         style={{ backgroundColor: color }}
@@ -269,8 +283,8 @@ export function MonthlyCalendar({
       </div>
 
       {/* Selected Date Detail Agenda (Right 5/12 on desktop) */}
-      <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5 lg:col-span-5 xl:col-span-4">
-        <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3.5">
+      <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:p-4 lg:col-span-5 xl:col-span-4">
+        <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
               ตารางการใช้รถประจำวัน

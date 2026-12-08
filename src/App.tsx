@@ -184,7 +184,7 @@ export default function App() {
         isAdminUnlocked={isAdminUnlocked}
       />
 
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl space-y-3 px-4 py-3 sm:px-6 lg:px-8">
         {/* Missing .env Warning Banner */}
         {!isSupabaseConfigured && (
           <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900 shadow-2xs">
@@ -268,7 +268,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mt-10 border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+      <footer className="mt-4 border-t border-slate-200 bg-white py-2.5 text-center text-[11px] text-slate-400">
         ระบบจองรถยนต์ส่วนกลาง (TPP Car Booking) • บริษัท ไทยบรรจุภัณฑ์และการพิมพ์ จำกัด (มหาชน)
       </footer>
 
