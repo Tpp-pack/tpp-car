@@ -11,7 +11,12 @@ export function Navbar({ onOpenNewBooking, onOpenAdmin, isAdminUnlocked }: Navba
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm shadow-xs">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2.5">
-          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
+          <a
+            href="https://portal.tpppack.com/"
+            title="กลับหน้าหลัก TPP Portal"
+            aria-label="กลับหน้าหลัก TPP Portal"
+            className="relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white p-1 shadow-xs transition hover:border-blue-400 hover:shadow-sm active:scale-95"
+          >
             <img
               src={`${import.meta.env.BASE_URL}logo.png`}
               alt="TPP Logo"
@@ -20,7 +25,7 @@ export function Navbar({ onOpenNewBooking, onOpenAdmin, isAdminUnlocked }: Navba
             <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-700 text-white ring-2 ring-white">
               <Car className="h-2.5 w-2.5" />
             </span>
-          </div>
+          </a>
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
